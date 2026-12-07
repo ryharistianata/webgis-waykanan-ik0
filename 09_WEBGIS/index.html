@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Kerawanan Kebakaran Lahan — Kabupaten Way Kanan (IK-07)</title>
+  <link rel="stylesheet" href="lib/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">IK-07</div>
+      <div>
+        <h1>WebGIS Kerawanan Kebakaran Lahan — Kabupaten Way Kanan</h1>
+        <p class="subtitle" id="headerSubtitle">
+          15 Kecamatan BIG 2026 (Termasuk Umpu Semenguk) &bull; NASA FIRMS + CHIRPS v3.0 (2026-01 s.d. 2026-10)
+        </p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="demoStatusBadge" class="status-pill status-observed">DATA OBSERVASI (10 BULAN)</span>
+      <button id="btnOpenDemo" class="btn btn-accent" type="button">Demo Input 2026-11</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Mode Peta (Rencana P1&ndash;P5)</h2>
+        </div>
+        <div class="mode-grid" role="tablist" aria-label="Mode Peta">
+          <button class="mode-btn" data-mode="P1" type="button">
+            <span class="mode-tag">P1</span>
+            <span class="mode-name">Lokasi &amp; Administrasi</span>
+          </button>
+          <button class="mode-btn" data-mode="P2" type="button">
+            <span class="mode-tag">P2</span>
+            <span class="mode-name">Jenis Lahan Kebakaran</span>
+          </button>
+          <button class="mode-btn" data-mode="P3" type="button">
+            <span class="mode-tag">P3</span>
+            <span class="mode-name">Jumlah Hotspot (Proporsional)</span>
+          </button>
+          <button class="mode-btn" data-mode="P4" type="button">
+            <span class="mode-tag">P4</span>
+            <span class="mode-name">Kelas Kerawanan (Skor)</span>
+          </button>
+          <button class="mode-btn mode-btn-wide active" data-mode="P5" type="button">
+            <span class="mode-tag">P5</span>
+            <span class="mode-name">Kerapatan Bulanan (Jenks + Slider Waktu)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" id="timelinePanel">
+        <div class="panel-header">
+          <h2>Slider Runtun Waktu (P5)</h2>
+          <span id="activeMonthLabel" class="month-pill">2026-09</span>
+        </div>
+        <div class="timeline-controls">
+          <button id="btnPrevMonth" class="icon-btn" type="button" title="Bulan sebelumnya">&laquo;</button>
+          <button id="btnPlayPause" class="btn btn-primary btn-sm" type="button">Putar</button>
+          <button id="btnNextMonth" class="icon-btn" type="button" title="Bulan berikutnya">&raquo;</button>
+        </div>
+        <input id="monthSlider" type="range" min="0" max="9" value="8" step="1" aria-label="Pilih bulan" />
+        <div id="monthTicks" class="month-ticks"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ringkasan Wilayah</h2>
+          <select id="kecSelect" class="select-sm" aria-label="Filter kecamatan">
+            <option value="__ALL__">Semua (15 Kecamatan)</option>
+          </select>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpiHotspotLabel">Hotspot Bulan Ini</span>
+            <strong class="kpi-value" id="kpiHotspot">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpiRainLabel">Hujan CHIRPS</span>
+            <strong class="kpi-value" id="kpiRain">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpiTopLabel">Tertinggi</span>
+            <strong class="kpi-value kpi-sm" id="kpiTop">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" id="kpiHighLabel">Kelas Tinggi (P4)</span>
+            <strong class="kpi-value" id="kpiHighCount">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Grafik Tren Bulanan</h2>
+          <span class="chart-legend-inline">
+            <i class="dot dot-fire"></i> Hotspot
+            <i class="dot dot-rain"></i> Hujan (mm)
+          </span>
+        </div>
+        <div id="trendChart" class="chart-box"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Layer Tambahan &amp; Digitasi</h2>
+        </div>
+        <div class="layer-toggles">
+          <label class="toggle-item">
+            <input type="checkbox" id="chkLabels" checked />
+            <span>Label Nama Kecamatan</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkRoads" checked />
+            <span>Jalan Utama OSM</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkFirms" />
+            <span>Titik Panas FIRMS (n/h) <small id="firmsFilterNote"></small></span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkObs" checked />
+            <span>Kejadian Observasi 2026 (2 titik)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="chkSim" />
+            <span>Kejadian <b>SIMULASI</b> 2026 (2 titik)</span>
+          </label>
+        </div>
+        <p class="dss-note">
+          DSS untuk BPBD Kab. Way Kanan, DLH, &amp; Dinas Perkebunan. Bobot P4 &amp; target digitasi disetujui dosen.
+        </p>
+      </section>
+    </aside>
+
+    <section class="map-stage">
+      <div id="map"></div>
+
+      <div class="north-compass" title="Arah Utara">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <polygon points="20,3 28,33 20,26 12,33" fill="#1e293b"/>
+          <polygon points="20,3 28,33 20,26" fill="#dc2626"/>
+          <text x="20" y="39" text-anchor="middle" font-size="8" font-weight="bold" fill="#1e293b">U</text>
+        </svg>
+      </div>
+
+      <div class="legend-card" id="legendCard">
+        <div class="legend-title" id="legendTitle">Legenda</div>
+        <div class="legend-sub" id="legendSub"></div>
+        <div class="legend-items" id="legendItems"></div>
+        <div class="legend-foot" id="legendFoot"></div>
+      </div>
+
+      <div class="detail-drawer hidden" id="detailDrawer">
+        <div class="detail-head">
+          <h3 id="detailTitle">Detail Kecamatan</h3>
+          <button id="btnCloseDetail" class="icon-btn" type="button" aria-label="Tutup">&times;</button>
+        </div>
+        <div id="detailBody" class="detail-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Demo Input 2026-11 -->
+  <div id="demoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="demoModalTitle">Demo Presentasi: Input Data Periode 2026-11</h2>
+          <p class="modal-sub">
+            Masukkan jumlah titik panas dan kejadian kebakaran bulan <b>2026-11</b> per kecamatan (Form atau Upload CSV).
+            Data demo diberi label <b>SIMULASI DEMO</b> dan langsung memperbarui slider waktu P5, grafik tren, serta skor kerawanan P4.
+          </p>
+        </div>
+        <button id="btnCloseDemo" class="icon-btn" type="button" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <div class="demo-toolbar">
+        <div class="demo-csv-box">
+          <label class="btn btn-outline btn-sm" for="csvFileInput">Upload CSV 2026-11</label>
+          <input id="csvFileInput" type="file" accept=".csv" class="sr-only" />
+          <button id="btnDownloadTemplate" class="btn btn-outline btn-sm" type="button">Download Template CSV</button>
+          <button id="btnFillExample" class="btn btn-outline btn-sm" type="button">Isi Contoh Simulasi</button>
+        </div>
+        <div class="demo-actions">
+          <button id="btnResetDemo" class="btn btn-danger-outline btn-sm" type="button">Reset Demo</button>
+          <button id="btnApplyDemo" class="btn btn-primary btn-sm" type="button">Terapkan ke Peta &amp; Slider</button>
+        </div>
+      </div>
+
+      <div id="demoFeedback" class="demo-feedback hidden"></div>
+
+      <div class="demo-table-wrap">
+        <table class="demo-table">
+          <thead>
+            <tr>
+              <th>Kecamatan</th>
+              <th>Luas (km&sup2;)</th>
+              <th>Hotspot 2026-11 (n/h)</th>
+              <th>Kejadian Kebakaran</th>
+              <th>Kerapatan (/100 km&sup2;)</th>
+            </tr>
+          </thead>
+          <tbody id="demoTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="data/webgis_bundle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

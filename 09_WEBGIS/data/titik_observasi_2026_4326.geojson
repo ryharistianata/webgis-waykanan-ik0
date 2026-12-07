@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "titik_observasi_2026_4326",
+"xy_coordinate_resolution": 1e-05,
+"features": [
+{"type":"Feature","properties":{"fid":1,"id":2,"tanggal":"2026-08-23","lokasi":"KM 5, Blambangan Umpu","kecamatan":"Blambangan Umpu","kecamatan_admin":"Blambangan Umpu","luas_ha_perkiraan":0.5,"jenis_lahan":"lahan sekitar permukiman","status_koordinat":"perkiraan kasar - acuan pusat Kec. Blambangan Umpu (titik KM 5 pasti tidak tersedia)","acuan_posisi":"tabel koordinat acuan dari pengguna (belum diverifikasi di lapangan)","sumber_url":"https://www.japos.co/2026/08/26/bupati-way-kanan-imbau-warga-waspada-karhutla-dua-kebakaran-lahan-terjadi-di-blambangan-umpu/","catatan":"Kecamatan disesuaikan ke batas BIG 2026 (15 kec).","is_2026":1,"is_simulasi":0,"is_rumah":0,"is_primary_2026_lahan":1,"kategori_data":"OBSERVASI_BERITA_2026"},"geometry":{"type":"Point","coordinates":[104.5193,-4.5085,0.0]}},
+{"type":"Feature","properties":{"fid":2,"id":4,"tanggal":"2026-08-28","lokasi":"Kelurahan Blambangan Umpu","kecamatan":"Blambangan Umpu","kecamatan_admin":"Blambangan Umpu","luas_ha_perkiraan":null,"jenis_lahan":"kebun milik warga","status_koordinat":"perkiraan kasar - acuan wilayah Kel. Blambangan Umpu (titik kebun warga pasti tidak tersedia)","acuan_posisi":"tabel koordinat acuan dari pengguna (belum diverifikasi di lapangan)","sumber_url":"https://www.koreksinews.com/2026/08/babinsa-dan-damkar-bersinergi-atasi.html","catatan":"Luas tidak disebut | Kecamatan disesuaikan ke batas BIG 2026 (15 kec).","is_2026":1,"is_simulasi":0,"is_rumah":0,"is_primary_2026_lahan":1,"kategori_data":"OBSERVASI_BERITA_2026"},"geometry":{"type":"Point","coordinates":[104.5181,-4.5064,0.0]}}
+]
+}

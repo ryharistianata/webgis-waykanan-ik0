@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "titik_simulasi_2026_4326",
+"xy_coordinate_resolution": 1e-05,
+"features": [
+{"type":"Feature","properties":{"fid":1,"id":3,"tanggal":"2026-08-24","lokasi":"KM 3, Blambangan Umpu","kecamatan":"Blambangan Umpu","kecamatan_admin":"Blambangan Umpu","luas_ha_perkiraan":2.0,"jenis_lahan":"lahan kosong","status_koordinat":"SIMULASI - digeser +-400 m dari acuan pusat Kec. Blambangan Umpu (titik KM 3 pasti tidak tersedia)","acuan_posisi":"tabel koordinat acuan dari pengguna (belum diverifikasi di lapangan)","sumber_url":"https://www.japos.co/2026/08/26/bupati-way-kanan-imbau-warga-waspada-karhutla-dua-kebakaran-lahan-terjadi-di-blambangan-umpu/","catatan":"Cek apakah sama dengan berita RRI \"Dua Hektare Lahan Terbakar\" | Kecamatan disesuaikan ke batas BIG 2026 (15 kec).","is_2026":1,"is_simulasi":1,"is_rumah":0,"is_primary_2026_lahan":0,"kategori_data":"SIMULASI_2026"},"geometry":{"type":"Point","coordinates":[104.5163,-4.5065,0.0]}},
+{"type":"Feature","properties":{"fid":2,"id":5,"tanggal":"2026-09-06","lokasi":"Simpang Empat Negeri Baru","kecamatan":"Umpu Semenguk","kecamatan_admin":"Umpu Semenguk","luas_ha_perkiraan":1.0,"jenis_lahan":"semak belukar pinggir jalan","status_koordinat":"SIMULASI - koordinat persimpangan tidak tersedia; ditempatkan +-650 m dari acuan wilayah Kampung Negeri Baru","acuan_posisi":"tabel koordinat acuan dari pengguna (belum diverifikasi di lapangan)","sumber_url":"https://www.japos.co/2026/09/06/kebakaran-lahan-1-hektare-di-way-kanan-dipadamkan-gabungan-polisi-tni/","catatan":"Berita sama juga di Rilis Fakta | Kecamatan disesuaikan ke batas BIG 2026 (15 kec).","is_2026":1,"is_simulasi":1,"is_rumah":0,"is_primary_2026_lahan":0,"kategori_data":"SIMULASI_2026"},"geometry":{"type":"Point","coordinates":[104.49917,-4.58033,0.0]}}
+]
+}
